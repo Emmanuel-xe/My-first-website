@@ -1,3 +1,8 @@
-m .lead{
-    text-align: center;
+.box {
+  border: 2px solid black;
+  border-radius: 12px;     /* rounded corners */
+  border-color: #4d51c2;      /* border color */
+  padding: 20px;           /* space inside the box */
+  max-width: 400px;        /* limits the width */
+  margin: 40px auto;       /* centres it */
 }
