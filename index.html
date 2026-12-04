@@ -11,17 +11,24 @@
     <h1 id="welcome" class="lead" lang="en" dir="ltr" title="Greeting">
        <strong>Welcome to Monster Quiz!</strong>
     </h1><br>
-    <h2 id="start" class="lead" lang="en" dir="ltr" title="Start">PLEASE CREATE AN ACCOUNT TO GET STARTED</h2><br>
+    
     <main class="box" >
         <section class="content">
-            <p><strong>Fill in with your details</strong></p>
-            <form id="info" class>
-                <label for="username">Username:</label>
+            <h2 id="start" class="lead" lang="en" dir="ltr" title="Start">PLEASE CREATE AN ACCOUNT TO GET STARTED</h2><br>
+             <p class="note"><span class="star">*</span> Indicates required fields.</p>
+            <form id="info" class="row">
+                <div class="field">
+                    <label for="username">Username:</label><br>
                 <input type="text" id="username" name="username" required><br>
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required><br>
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" title="Password must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character." required>
+                </div>
+                <div class="field">
+                    <label for="email">Email:</label><br>
+                    <input type="email" id="email" name="email" optional><br>
+                </div>
+                <div class="field">
+                    <label for="password">Password:</label><br>
+                    <input type="password" id="password" name="password" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" title="Password must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character." required>
+                </div>
                 <button type="submit">Create Account</button>
             </form>
         </section>
