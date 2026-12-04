@@ -1,9 +1,32 @@
+
+
+.lead{ 
+  text-align: center; 
+  margin-bottom: 20px;}
+  body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 10px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(60deg, #0a6cbc 0%, #0b8fd0 40%, #42c8ec 85%);
+  background-attachment: fixed;
+  display: flow-root;      
+}
+body::before {
+  content: "";
+  position: fixed;     /* stays in place */
+  inset: 0;            /* covers the whole screen */
+  z-index: -1;         /* sits behind everything */
+  background: linear-gradient(60deg, #0a6cbc 0%, #0b8fd0 40%, #42c8ec 85%);
+}
+
  * {
   box-sizing: border-box;
   }
 .box {
-  border: 4px solid #4279d2;  border-radius: 20px;     /* rounded corners */
+  border: 4px solid #4279d2;  border-radius: 40px;     /* rounded corners */
   border-color: #4d51c2;      /* border color */
+  background-color: white;
   padding: 30px;          /* space inside the box */
   max-width: 400px;        /* limits the width */
   min-height: 500px;       /* sets a minimum height */
@@ -14,12 +37,12 @@
 .row {
   display: flex;
   flex-wrap: wrap;      /* moves items down on small screens */
-  gap: 30px;            /* space between items */
+  gap: 20px;            /* space between items */
   align-items: flex-end;
 }
 .field {
   flex: 1;
-  min-width: 300px;
+  min-width: 200px;
 }  
 input {
   border: 2px solid #4279d2;
@@ -27,6 +50,17 @@ input {
   font-size: 20px;
   display: block;
   width: 100%;
-  margin-top: 8px;
+  margin-top: 4px;
   padding: 12px;
+}
+button {
+  margin: 10px auto 0;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: bold;
+  color: white;
+  background: #0a6cbc;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
 }
