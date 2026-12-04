@@ -18,15 +18,15 @@
              <p class="note"><span class="star">*</span> Indicates required fields.</p>
             <form id="info" class="row">
                 <div class="field">
-                    <label for="username">Username:</label><br>
+                    <label for="username">Username <span class="star">*</span></label><br>
                 <input type="text" id="username" name="username" required><br>
                 </div>
                 <div class="field">
-                    <label for="email">Email:</label><br>
-                    <input type="email" id="email" name="email" optional><br>
+                    <label for="email">Email <span class="star">*</span></label><br>
+                    <input type="email" id="email" name="email" required><br>
                 </div>
                 <div class="field">
-                    <label for="password">Password:</label><br>
+                    <label for="password">Password <span class="star">*</span></label><br>
                     <input type="password" id="password" name="password" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" title="Password must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character." required>
                 </div>
                 <button type="submit">Create Account</button>
