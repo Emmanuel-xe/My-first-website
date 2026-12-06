@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- lightning bolt -->
+    <path d="M40 15 25 45h12l-4 25 22-35H42l8-20z"/>
+    <!-- resistor -->
+    <path d="M95 40h15l5-12 10 24 10-24 10 24 5-12h20"/>
+    <!-- bulb -->
+    <path d="M200 70c-25-12-18-45 5-45s30 33 5 45v10h-10zM200 87h10"/>
+    <!-- gear -->
+    <circle cx="55" cy="130" r="20"/><circle cx="55" cy="130" r="7"/>
+    <path d="M55 102v8M55 150v8M27 130h8M75 130h8M35 110l6 6M69 144l6 6M75 110l-6 6M41 144l-6 6"/>
+    <!-- battery -->
+    <path d="M115 110h50v28h-50zM165 118h6v12h-6M125 124h10M130 119v10M148 124h10"/>
+    <!-- pulley -->
+    <circle cx="205" cy="150" r="16"/><path d="M205 120v30M189 150v50M221 150v35M180 200h18v15h-18z"/>
+    <!-- lever -->
+    <path d="M25 210l80-20M65 200l-12 22h24z"/>
+    <!-- magnet -->
+    <path d="M125 175v22a18 18 0 0 0 36 0v-22h-11v22a7 7 0 0 1-14 0v-22z"/>
+  </g>
+</svg>
