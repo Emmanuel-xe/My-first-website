@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Docum</title>
+    <title>Accounts</title>
     <link rel="stylesheet" href="style.css">
     
 </head>
@@ -27,7 +27,7 @@
                 </div>
                 <div class="field">
                     <label for="password">Password <span class="star">*</span></label><br>
-                    <input type="password" id="password" name="password" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" title="Password must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character." required>
+                    <input type="password" id="password" name="password"  minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" title="Password must contain at least 8 characters, including uppercase, lowercase, a number and a special character." required>
                 </div>
                 <button type="submit">Create Account</button>
             </form>
@@ -36,3 +36,17 @@
     
 </body>
 </html>
+<script>
+    document.querySelector("form").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        if (email.trim() !== "" && password.trim() !== "") {
+            window.location.href = "home.html";
+        }
+
+    });
+</script>
