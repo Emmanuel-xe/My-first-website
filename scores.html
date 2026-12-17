@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuizMaster | Scores</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="scores-page">
+
+    <div class="scores-layout">
+
+        <!-- MAIN CONTENT -->
+        <main class="scores-content">
+
+            <header class="scores-header">
+                <h1>My Quiz Scores</h1>
+                <p>Track your performance across all subjects.</p>
+            </header>
+
+            <!-- SUMMARY TILES -->
+            <section class="score-summary">
+
+                <div class="summary-tile">
+                    <h3>Total Quizzes</h3>
+                    <p id="total-quizzes">0</p>
+                    <span>Quizzes completed</span>
+                </div>
+
+                <div class="summary-tile">
+                    <h3>Average Score</h3>
+                    <p id="average-score">0%</p>
+                    <span>Overall performance</span>
+                </div>
+
+            </section>
+
+            <!-- QUIZ HISTORY -->
+            <section class="score-history">
+
+                <div class="history-heading">
+                    <div>
+                        <h2>Quiz History</h2>
+                        <p>Your previous quiz attempts</p>
+                    </div>
+
+                    <button id="clear-scores" type="button">
+                        Clear History
+                    </button>
+                </div>
+
+                <div id="scores-container" class="scores-grid">
+                    <!-- Score tiles will be added here -->
+                </div>
+
+                <p id="no-scores" class="no-scores">
+                    You haven't completed any quizzes yet.
+                    Complete a quiz to see your results here.
+                </p>
+
+            </section>
+
+        </main>
+
+
+        <!-- RIGHT SIDE NAVIGATION -->
+        <aside class="sidebar">
+
+            <h2>QuizMaster</h2>
+
+            <nav>
+                <a href="home.html">Home</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="scores.html" class="active">Scores</a>
+                <a href="about.html">About</a>
+            </nav>
+
+        </aside>
+
+    </div>
+
+
+    <!-- SCORE DISPLAY JAVASCRIPT -->
+    <script>
+
+        // Get saved quiz results
+        let savedScores = JSON.parse(
+            localStorage.getItem("quizScores")
+        ) || [];
+
+
+        // Get HTML elements
+        const totalQuizzes = document.getElementById("total-quizzes");
+
+        const averageScore = document.getElementById("average-score");
+
+        const scoresContainer = document.getElementById("scores-container");
+
+        const noScores = document.getElementById("no-scores");
+
+        const clearScores = document.getElementById("clear-scores");
+
+
+        // Display all saved scores
+        function displayScores() {
+
+            scoresContainer.innerHTML = "";
+
+            totalQuizzes.textContent = savedScores.length;
+
+            if (savedScores.length === 0) {
+
+                averageScore.textContent = "0%";
+
+                noScores.style.display = "block";
+
+                return;
+            }
+
+            noScores.style.display = "none";
+
+
+            // Calculate average percentage
+            let totalPercentage = 0;
+
+            savedScores.forEach(function (result) {
+                totalPercentage += result.percentage;
+            });
+
+            const average = Math.round(
+                totalPercentage / savedScores.length
+            );
+
+            averageScore.textContent = average + "%";
+
+
+            // Display each quiz as a tile
+            savedScores.slice().reverse().forEach(function (result) {
+
+                const tile = document.createElement("div");
+
+                tile.className = "score-tile";
+
+                const subject = document.createElement("h3");
+                subject.textContent = result.subject;
+
+                const score = document.createElement("p");
+                score.className = "score-value";
+                score.textContent = result.score + "/" + result.total;
+
+                const percentage = document.createElement("p");
+                percentage.className = "score-percentage";
+                percentage.textContent = result.percentage + "%";
+
+                const date = document.createElement("p");
+                date.className = "score-date";
+                date.textContent = "Completed: " + result.date;
+
+                const status = document.createElement("span");
+                status.className = "score-status";
+
+                if (result.percentage >= 70) {
+                    status.textContent = "Excellent Performance";
+                    status.classList.add("excellent");
+                } 
+                else if (result.percentage >= 50) {
+                    status.textContent = "Good Effort";
+                    status.classList.add("good");
+                } 
+                else {
+                    status.textContent = "Needs Improvement";
+                    status.classList.add("improvement");
+                }
+
+                tile.appendChild(subject);
+                tile.appendChild(score);
+                tile.appendChild(percentage);
+                tile.appendChild(status);
+                tile.appendChild(date);
+
+                scoresContainer.appendChild(tile);
+
+            });
+
+        }
+
+
+        // Clear all saved scores
+        clearScores.addEventListener("click", function () {
+
+            if (confirm("Are you sure you want to delete all quiz scores?")) {
+
+                localStorage.removeItem("quizScores");
+
+                savedScores = [];
+
+                displayScores();
+
+            }
+
+        });
+
+
+        // Run when the page opens
+        displayScores();
+
+    </script>
+
+</body>
+</html>
