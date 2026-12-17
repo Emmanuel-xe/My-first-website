@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster | Take a Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="questions-page">
+
+    <main class="questions-content">
+
+        <header class="questions-header">
+            <a href="quiz.html" class="back-link">← Back to Subjects</a>
+            <h1 id="subject-title">Subject Quiz</h1>
+            <p id="question-count">Loading questions...</p>
+        </header>
+
+        <section class="quiz-box" id="quiz-box">
+
+            <div class="quiz-progress">
+                <span id="progress-text">Question 1</span>
+                <span id="progress-percent">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <p id="difficulty">Difficulty</p>
+
+            <h2 id="question-text">Question will appear here</h2>
+
+            <div class="options-container" id="options-container">
+                <!-- Answer options will appear here -->
+            </div>
+
+            <div class="quiz-buttons">
+                <button id="previous-btn" type="button">Previous</button>
+                <button id="next-btn" type="button">Next</button>
+                <button id="submit-btn" type="button">Submit Quiz</button>
+            </div>
+
+        </section>
+
+        <p id="quiz-message"></p>
+
+    </main>
+
+    <script src="questions-data.js"></script>
+    <script src="questions.js"></script>
+
+</body>
+</html>
