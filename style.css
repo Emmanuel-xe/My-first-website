@@ -1547,3 +1547,18 @@ body.scores-page .sidebar nav a.active {
     }
 
 }
+
+/* Fix white background when scrolling on Scores page */
+html:has(body.scores-page) {
+    background-color: #080f19;
+}
+
+body.scores-page {
+    min-height: 100vh;
+    background-color: #080f19;
+    background-image:
+        radial-gradient(circle at 15% 15%, rgba(10, 108, 188, 0.18), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(66, 121, 210, 0.12), transparent 35%),
+        linear-gradient(135deg, #080f19, #111e2c, #101722);
+    background-attachment: fixed;
+}
